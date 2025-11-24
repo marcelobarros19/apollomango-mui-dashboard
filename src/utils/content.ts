@@ -1,6 +1,6 @@
 import * as fs from 'fs';
 import path from 'path';
-import { globSync } from "glob";
+import { globSync } from 'glob';
 import frontmatter from 'front-matter';
 import * as types from 'types';
 
@@ -38,10 +38,17 @@ function readContent(file: string): types.Document {
     return content;
 }
 
-function fileToUrl(file: string) {
-    if (!file.startsWith(pagesDir)) return null;
+function normalizePath(filePath: string) {
+    return filePath.split(path.sep).join('/');
+}
 
-    let url = file.slice(pagesDir.length);
+function fileToUrl(file: string) {
+    const normalizedPagesDir = normalizePath(path.resolve(pagesDir));
+    const absoluteFile = normalizePath(path.resolve(file));
+
+    if (!absoluteFile.startsWith(normalizedPagesDir)) return null;
+
+    let url = absoluteFile.slice(normalizedPagesDir.length);
     url = url.split('.')[0];
     if (url.endsWith('/index')) {
         url = url.slice(0, -6) || '/';
