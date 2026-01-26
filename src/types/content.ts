@@ -1,7 +1,7 @@
 export type Document = Config | Page;
 export type DocumentTypeNames = 'Config' | 'Page';
 
-export type Section = CardsSection | HeroSection;
+export type Section = CalculatorSection | CardsSection | HeroSection;
 
 /** Document types */
 export type Config = {
@@ -45,6 +45,12 @@ export type CardsSection = {
     title?: string;
     subtitle?: string;
     items?: Card[];
+};
+
+export type CalculatorSection = {
+    type: 'CalculatorSection';
+    title?: string;
+    subtitle?: string;
 };
 
 export type Footer = {

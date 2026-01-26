@@ -75,4 +75,7 @@ sections:
           - type: Button
             label: Read the Docs
             url: 'https://docs.netlify.com/visual-editor/overview/'
+  - type: CalculatorSection
+    title: Calculadora simples
+    subtitle: Estilo dark inspirado no Radix UI para operações rápidas do dia a dia.
 ---
