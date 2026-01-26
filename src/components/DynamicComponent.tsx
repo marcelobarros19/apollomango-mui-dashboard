@@ -1,9 +1,10 @@
 import dynamic from 'next/dynamic';
 import type { ComponentType, FC } from 'react';
+import type { Props as CalculatorSectionProps } from './sections/CalculatorSection';
 import type { Props as CardsSectionProps } from './sections/CardsSection';
 import type { Props as HeroSectionProps } from './sections/HeroSection';
 
-export type Props = CardsSectionProps | HeroSectionProps;
+export type Props = CalculatorSectionProps | CardsSectionProps | HeroSectionProps;
 
 type ComponentsMap = {
     [P in Props as P['type']]: ComponentType<P>;
@@ -11,6 +12,7 @@ type ComponentsMap = {
 
 const componentsMap: ComponentsMap = {
     // sections
+    CalculatorSection: dynamic(() => namedComponent(import('./sections/CalculatorSection'), 'CalculatorSection')),
     CardsSection: dynamic(() => namedComponent(import('./sections/CardsSection'), 'CardsSection')),
     HeroSection: dynamic(() => namedComponent(import('./sections/HeroSection'), 'HeroSection'))
 };
